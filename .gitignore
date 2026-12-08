@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated data, MLflow stores, scratch
+/Data/
+mlruns/
+mlflow.db
+_to_delete/
+
+# OS / editors
+.DS_Store
+.vscode/
+_old_devcontainer_tmp/

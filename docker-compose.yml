@@ -1,0 +1,68 @@
+version: "3.8"
+
+services:
+
+  calculator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ml-template-local-devcontainer
+    volumes:
+      - .:/workspace
+      - mlruns:/workspace/mlruns
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - PYTHONPATH=/workspace/templateCalculator
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - ml-network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ml-template-api
+    command: uvicorn api:app --host 0.0.0.0 --port 8009 --reload
+    volumes:
+      - .:/workspace
+      - mlruns:/workspace/mlruns
+    ports:
+      - "8009:8009"
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - PYTHONPATH=/workspace/templateCalculator
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - ml-network
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    container_name: ml-template-mlflow-server
+    ports:
+      - "5009:5000"   # 5009 on the host so it can run next to the other repos' MLflow servers
+    volumes:
+      - mlruns:/mlruns
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - ml-network
+
+volumes:
+  mlruns:
+
+networks:
+  ml-network:
+    driver: bridge

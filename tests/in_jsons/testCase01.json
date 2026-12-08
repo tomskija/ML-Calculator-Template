@@ -1,0 +1,52 @@
+{
+    "data": {
+        "params": [
+            {
+                "name": "name",
+                "value": "Template_Test01",
+                "valueType": 0
+            },
+            {
+                "name": "problemType",
+                "value": "PROB01",
+                "valueType": 0
+            },
+            {
+                "name": "dataset_mode",
+                "value": "synthetic",
+                "valueType": 0
+            },
+            {
+                "name": "random_seed",
+                "value": 5195,
+                "valueType": 2
+            },
+            {
+                "name": "output_dir",
+                "value": "Data/Synthetic/small",
+                "valueType": 0
+            },
+            {
+                "name": "n_rows",
+                "value": 2000,
+                "valueType": 2
+            },
+            {
+                "name": "n_features",
+                "value": 5,
+                "valueType": 2
+            },
+            {
+                "name": "n_informative",
+                "value": 3,
+                "valueType": 2
+            },
+            {
+                "name": "target_function",
+                "value": "nonlinear",
+                "valueType": 0
+            }
+        ],
+        "tables": []
+    }
+}
